@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Clientes</h3>
+<a href="/clientes/nuevo" class="btn btn-sm btn-success">Nuevo</a>
+<ul>{% for c in clientes %}<li>{{c.nombre}} - {{c.email}}</li>{% endfor %}</ul>
+{% endblock %}

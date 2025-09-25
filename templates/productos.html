@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Productos</h3>
+<a href="/productos/nuevo">Nuevo</a>
+<ul>
+  {% for p in productos %}
+    <li>{{p.nombre}} - ${{p.precio}} (Stock: {{p.stock}})</li>
+  {% endfor %}
+</ul>
+{% endblock %}

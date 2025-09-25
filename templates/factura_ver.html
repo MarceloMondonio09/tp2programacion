@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Factura {{f.numero}}</h3>
+<p>Fecha: {{f.fecha.strftime("%d/%m/%Y %H:%M")}}</p>
+<p>Total: ${{f.total}}</p>
+
+<table class="table table-sm">
+  <tr>
+    <th>Producto</th>
+    <th>Cant.</th>
+    <th>Precio</th>
+    <th>Subtotal</th>
+  </tr>
+  {% for d in f.detalles %}
+  <tr>
+    <td>{{ d.producto.nombre }}</td>
+    <td>{{ d.cantidad }}</td>
+    <td>${{ d.precio_unitario }}</td>
+    <td>${{ d.subtotal }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<a href="/facturas">Volver</a>
+{% endblock %}
